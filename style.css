@@ -1,0 +1,291 @@
+﻿/* ==========================================================================
+   Swift AI Academy Ã¢â‚¬â€ module frame base (from handoff/tokens.css + screens/dark)
+   Paste at the TOP of each activity's style.css. Site-specific rules follow.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --font:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* spacing (8px base) */
+  --sp-1:8px;--sp-2:12px;--sp-3:16px;--sp-4:24px;--sp-5:32px;--sp-6:40px;--sp-7:64px;
+
+  /* surfaces */
+  --bg-0:#080D24; --bg-1:#0E1A4F; --bg-2:#0B1440;
+  --glass:rgba(255,255,255,0.035);
+  --glass-2:rgba(255,255,255,0.05);
+  --glass-3:rgba(255,255,255,0.08);
+  --line:rgba(255,255,255,0.10);
+  --line-2:rgba(255,255,255,0.14);
+  --line-soft:rgba(255,255,255,0.08);
+
+  /* text */
+  --ivory:#F6F4EF;        /* headings */
+  --text:#DCE1F2;         /* body copy */
+  --text-2:#D5DAEE;       /* option / input text */
+  --muted:#AEB6D4;        /* secondary */
+  --dim:#7C86AE;          /* captions, help, meta */
+  --faint:#5C6690;        /* footer meta, disabled */
+
+  /* brand */
+  --amber:#F3AB31; --amber-2:#FFC168; --amber-ink:#241300;
+  --amber-tint:rgba(243,171,49,0.08); --amber-line:rgba(243,171,49,0.22);
+  --blue:#5B76FF; --blue-light:#8FA0FF; --blue-pale:#B8C4FF;
+  --blue-tint:rgba(91,118,255,0.12); --blue-tint-2:rgba(91,118,255,0.16);
+  --blue-line:rgba(91,118,255,0.35); --blue-line-2:rgba(91,118,255,0.5);
+
+  /* feedback (dark-theme tonal) */
+  --ok:#4FE0A8; --ok-pale:#6EE7B7; --ok-tint:rgba(79,224,168,0.10); --ok-line:rgba(79,224,168,0.40);
+  --warn:#FFC168; --warn-tint:rgba(243,171,49,0.10); --warn-line:rgba(243,171,49,0.35);
+  --bad:#FF8A80; --bad-tint:rgba(255,107,107,0.10); --bad-line:rgba(255,107,107,0.40);
+
+  --radius-card:20px; --radius-field:10px; --radius-pill:999px;
+  --shadow-amber:0 8px 24px rgba(243,171,49,0.30);
+  --shadow-modal:0 40px 90px rgba(0,0,0,0.5);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--font);font-size:15px;line-height:1.6;color:var(--text);
+  background:linear-gradient(150deg,var(--bg-0) 0%,var(--bg-1) 52%,var(--bg-2) 100%) fixed;
+  background-color:var(--bg-0);
+  -webkit-font-smoothing:antialiased;
+}
+/* ambient glow + grain, same recipe as the Reading/Prompt Card frames */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 88% 4%,rgba(60,89,246,0.22) 0%,rgba(60,89,246,0) 40%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,0.05) 1px,transparent 1px);background-size:3px 3px;
+  mix-blend-mode:overlay;
+}
+body > *{position:relative;z-index:1}
+
+h1,h2,h3,h4{font-family:var(--font);color:var(--ivory);font-weight:700;margin:0;line-height:1.2}
+p{margin:0}
+a{color:var(--blue-light)}
+strong,b{color:var(--ivory);font-weight:600}
+::selection{background:rgba(91,118,255,0.35);color:#fff}
+
+/* ---------- header chrome (identical on every frame) ---------- */
+.saa-header{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+  padding:var(--sp-5) 0 var(--sp-4);
+}
+.saa-brand{display:flex;align-items:center;gap:var(--sp-2);text-decoration:none}
+.saa-brand img{width:20px;height:auto;display:block}
+.saa-brand span{font-size:11px;letter-spacing:.16em;color:#C6CDE6;font-weight:600;white-space:nowrap}
+.saa-header-actions{display:flex;align-items:center;gap:10px}
+.saa-icon-btn{
+  width:38px;height:38px;border-radius:50%;background:var(--glass-2);border:1px solid var(--line-2);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);padding:0;
+}
+.saa-icon-btn svg{width:15px;height:15px}
+.saa-ghost-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--radius-pill);
+  background:var(--glass-2);border:1px solid var(--line-2);color:var(--muted);
+  font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;
+}
+.saa-ghost-pill svg{width:13px;height:13px}
+
+/* ---------- eyebrow: amber hairline + tracked caps ---------- */
+.saa-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:600;
+}
+.saa-eyebrow::before{content:'';width:22px;height:1px;background:var(--amber);flex:0 0 auto}
+.saa-cap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600}
+
+/* ---------- glass card ---------- */
+.saa-card{
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--radius-card);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:var(--sp-5) var(--sp-6);
+}
+.saa-divider{height:1px;background:var(--line-soft);border:0;margin:0}
+
+/* ---------- buttons ---------- */
+/* PRIMARY = amber. ONE visible per screen, ever. */
+.saa-btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;min-height:44px;border:none;border-radius:var(--radius-pill);cursor:pointer;
+  background:linear-gradient(135deg,var(--amber-2),var(--amber));color:var(--amber-ink);
+  font-family:var(--font);font-size:14px;font-weight:700;box-shadow:var(--shadow-amber);
+}
+.saa-btn-primary:disabled,.saa-btn-primary[aria-disabled="true"]{opacity:.4;cursor:not-allowed;box-shadow:none}
+/* SECONDARY = glass */
+.saa-btn-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;min-height:44px;border-radius:var(--radius-pill);cursor:pointer;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);color:#DADEEE;
+  font-family:var(--font);font-size:13px;font-weight:600;
+}
+/* TEXT LINK button = blue */
+.saa-btn-link{background:none;border:none;padding:8px 4px;color:var(--blue-light);font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--amber-2);outline-offset:2px;
+}
+
+/* ---------- chips / tabs ---------- */
+.saa-chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--blue-light);
+  background:var(--blue-tint);border:1px solid var(--blue-line);border-radius:var(--radius-pill);padding:8px 14px;
+  font-family:var(--font);cursor:pointer;
+}
+.saa-tabs{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px}
+.saa-tab{padding:8px 16px;border-radius:var(--radius-pill);color:var(--dim);font-size:12.5px;font-weight:600;background:none;border:none;cursor:pointer;font-family:var(--font)}
+.saa-tab.is-active,.saa-tab[aria-selected="true"]{background:var(--blue);color:#fff;font-weight:700}
+
+/* ---------- form fields ---------- */
+.saa-label{font-size:12.5px;font-weight:700;color:#EDEFF7}
+.saa-help{font-size:11.5px;color:#8089AC}
+.saa-input,input[type=text],input[type=email],input:not([type]),textarea,select{
+  width:100%;padding:11px 14px;border-radius:var(--radius-field);
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:var(--text-2);
+  font-family:var(--font);font-size:14px;line-height:1.5;
+}
+input::placeholder,textarea::placeholder{color:#5C6690}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-line-2);background:rgba(91,118,255,0.06);outline:none}
+
+/* ---------- option rows (quiz) ---------- */
+.saa-option{
+  width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;
+  padding:14px 18px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--line);
+  color:var(--text-2);font-family:var(--font);font-size:14.5px;
+}
+.saa-option.is-selected{background:rgba(243,171,49,0.10);border-color:var(--amber);color:var(--ivory);font-weight:600}
+
+/* ---------- callouts ---------- */
+.saa-callout{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:12px;background:var(--amber-tint);border:1px solid var(--amber-line);color:var(--ivory);font-size:14px;line-height:1.55}
+.saa-callout-blue{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:14px;background:rgba(91,118,255,0.08);border:1px solid rgba(91,118,255,0.28);color:var(--ivory)}
+
+/* ---------- numbered step marker ---------- */
+.saa-num{width:30px;height:30px;border-radius:50%;background:var(--blue-tint-2);border:1px solid var(--blue-line-2);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:13px;font-weight:800;color:var(--blue-pale)}
+
+/* ---------- progress bars (footer pattern) ---------- */
+.saa-dots{display:flex;align-items:center;gap:8px}
+.saa-dots > *{width:10px;height:3px;border-radius:2px;background:rgba(255,255,255,0.16)}
+.saa-dots > .is-done{background:var(--blue)}
+.saa-dots > .is-current{width:20px;background:var(--blue-pale);box-shadow:0 0 0 3px rgba(91,118,255,0.24)}
+
+@media (max-width:640px){
+  .saa-card{padding:var(--sp-4) var(--sp-3);border-radius:16px}
+  .saa-header{padding:var(--sp-3) 0}
+  .saa-brand span{font-size:10px}
+}
+
+/* ==========================================================================
+   MC2 · S01 · COMM01 — Peer Exchange (guided pair activity)
+   ========================================================================== */
+html,body{height:100%;overflow:hidden}
+body{min-height:0;padding:0}
+.app{height:100vh;height:100dvh;max-width:800px;margin:0 auto;padding:0 16px env(safe-area-inset-bottom);display:flex;flex-direction:column}
+.saa-header{flex:none;padding:14px 0 12px}
+.deck{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden;margin-bottom:12px}
+.stage{flex:1 1 auto;min-height:0;overflow-y:auto;padding:26px 34px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.stage::-webkit-scrollbar{width:8px}
+.stage::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:8px}
+.page[hidden]{display:none}
+.page > * + *{margin-top:14px}
+.page .saa-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;letter-spacing:.18em}
+h1{font-size:32px;line-height:1.15}
+h2{font-size:22px}
+.subtitle{font-size:16px;color:var(--muted)}
+p{margin:0;font-size:15.5px;line-height:1.6}
+.schema{display:block;font-size:12px;letter-spacing:.08em;color:var(--faint);font-weight:500}
+.need{font-size:14px;color:var(--muted)}
+.hero{margin:6px 0 0}
+.hero img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.help{display:block;font-size:12.5px;color:var(--dim);line-height:1.5}
+.legend{font-size:13.5px;color:var(--muted);padding:10px 14px;border-radius:12px;background:var(--blue-tint);border:1px solid var(--blue-line)}
+.cap{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:8px}
+
+/* time plan */
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.plan li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--line-soft);text-align:center}
+.plan b{font-size:20px;color:var(--ivory)}
+.plan span{font-size:11.5px;color:var(--muted);line-height:1.3}
+
+/* fields */
+.fld{display:flex;flex-direction:column;gap:6px}
+.lab{font-size:13px;font-weight:700;color:#EDEFF7}
+textarea{resize:vertical;min-height:64px}
+.pe-t.is-flag{border-color:var(--bad-line);background:var(--bad-tint)}
+.flagline{font-size:12.5px;color:var(--bad);margin-top:-2px}
+.tick{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--line-soft);cursor:pointer;font-size:14.5px;line-height:1.5;color:var(--text-2)}
+.tick + .tick{margin-top:8px}
+.tick input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);padding:0}
+.tick:has(input:checked){border-color:var(--ok-line);background:var(--ok-tint)}
+
+/* pill groups */
+.pg{display:flex;flex-wrap:wrap;gap:8px}
+.pgb{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:var(--radius-pill);background:rgba(255,255,255,0.05);border:1px solid var(--line-2);color:var(--text-2);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.pgb img{width:18px;height:18px;flex:none}
+.pgb:hover{background:var(--blue-tint);border-color:var(--blue-line-2)}
+.pgb[aria-pressed="true"]{background:rgba(243,171,49,0.12);border-color:var(--amber);color:var(--ivory)}
+.pgb .clip,.tcap .clip{display:inline-block;max-width:34ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+
+/* task cards */
+.tcard{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,0.035);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.tcard + .tcard{margin-top:0}
+.tcap{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-pale);font-weight:700}
+.cmp-res{font-size:14px;min-height:22px;color:var(--muted)}
+.cmp-res.same{color:var(--ok-pale)}
+.cmp-res.diff{color:var(--warn)}
+
+/* rubric */
+.rubric{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,0.035);border:1px solid var(--line)}
+.rub-row{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.rub-row:first-of-type{border-top:0;padding-top:2px}
+.rub-q{font-size:14.5px;color:var(--text-2)}
+.rub-row .pgb{min-height:36px;padding:6px 14px;font-size:13px}
+
+/* sentence frame */
+.frame{padding:14px 16px;border-radius:14px;background:var(--amber-tint);border:1px solid var(--amber-line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.frame .cap{margin:0;color:var(--amber)}
+.fr-t{font-size:14.5px;color:var(--ivory)}
+.util-btn{background:none;border:1px solid var(--line-2);border-radius:var(--radius-pill);padding:7px 14px;min-height:36px;color:var(--blue-light);font-family:var(--font);font-size:12.5px;font-weight:700;cursor:pointer}
+.util-btn:hover{background:var(--blue-tint)}
+.frame.fac{background:rgba(255,255,255,0.035);border-color:var(--line);align-items:stretch}
+.frame.fac .cap{color:var(--dim)}
+
+/* before / after */
+.ba{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--line-soft)}
+.ba .cap{margin-bottom:4px}
+.ba-t{font-size:14.5px;color:var(--text-2);white-space:pre-wrap}
+.row-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+/* timer chip */
+.pe-timer{margin-left:auto;padding:6px 14px;min-height:32px;border-radius:var(--radius-pill);background:var(--blue-tint);border:1px solid var(--blue-line);color:var(--blue-pale);font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;cursor:pointer}
+.pe-timer.is-up{background:var(--amber-tint);border-color:var(--amber);color:var(--amber-2);cursor:default}
+
+/* footer */
+.foot{flex:none;border-top:1px solid var(--line-soft);padding:10px 24px 14px;background:rgba(8,13,36,0.35)}
+.gate{min-height:20px;margin-bottom:8px;font-size:13px;color:var(--dim);line-height:1.4}
+.gate.is-bad{color:var(--amber-2)}
+.gate.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.foot-mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.count{font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.06em}
+#next[aria-disabled="true"]{opacity:.55;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.gate.shake{animation:none}}
+@media (max-width:640px){
+  .app{padding:0 10px env(safe-area-inset-bottom)}
+  .stage{padding:18px 16px 14px}
+  .foot{padding:10px 14px 12px}
+  h1{font-size:26px}
+  h2{font-size:20px}
+  .plan{grid-template-columns:repeat(5,1fr);gap:6px}
+  .plan span{font-size:10.5px}
+  .tcard{padding:14px}
+  .pgb .clip,.tcap .clip{max-width:22ch}
+  .saa-brand span{font-size:10px}
+}
+.stage{display:flex;flex-direction:column}
+.page:not([hidden]){margin-block:auto;width:100%}
+@media (max-width:640px){#dots{display:none}.foot-mid{min-width:0}.foot-row .saa-btn-primary,.foot-row .saa-btn-secondary{padding:12px 20px}}

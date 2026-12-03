@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="schema" content="AAI-E-MC2-S01-COMM01">
+<meta name="mapped-pc" content="PC 1.1 to 1.4, PC 2.1 to 2.5">
+<title>Peer Exchange · Choose Your Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="saa-header">
+    <div class="saa-brand">
+      <img src="assets/logo-mark.webp" alt="">
+      <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+    </div></div>
+
+  <main class="deck saa-card">
+    <div id="stage" class="stage">
+
+      <!-- 1 · Cover -->
+      <section class="page" data-id="cover" data-min="">
+        <div class="saa-eyebrow">Community Activity · 15 min · Practical</div>
+        <h1>Peer Exchange · Choose Your Arena</h1>
+        <p class="subtitle">Swap task maps with a buddy. Check each other's AI decisions. Then improve your own.</p>
+        <figure class="hero"><img src="assets/hero-peer-exchange.svg" alt="Two partners swap task maps. Each checks the other's decisions."></figure>
+        <p class="need">You need: one buddy, your task map from the lab, and 15 minutes.</p>
+        <span class="schema">AAI-E-MC2-S01-COMM01 · PC 1.1 to 1.4, PC 2.1 to 2.5</span>
+      </section>
+
+      <!-- 2 · Pair up -->
+      <section class="page" data-id="pair" data-min="1" hidden>
+        <div class="saa-eyebrow">Pair up · 1 min</div>
+        <h2>Pair up and set the rules.</h2>
+        <p>Each of you uses your own screen or paper. Both of you speak, review and revise.</p>
+        <ol class="plan" aria-label="Time plan, 15 minutes">
+          <li><b>3</b><span>Pair and prepare</span></li>
+          <li><b>3</b><span>Observe</span></li>
+          <li><b>4</b><span>Feedback</span></li>
+          <li><b>3</b><span>Revise</span></li>
+          <li><b>2</b><span>Close</span></li>
+        </ol>
+        <div class="fld"><span class="lab">I am</span>
+          <div class="pg" data-k="role" role="group">
+            <button type="button" class="pgb" data-v="A">Partner A</button>
+            <button type="button" class="pgb" data-v="B">Partner B</button>
+          </div>
+          <span class="help">Partner A gives feedback first. Then you swap.</span>
+        </div>
+        <div class="fld"><span class="lab">Before you share anything, tick all three.</span>
+          <label class="tick"><input type="checkbox" data-k="ticks.0"><span>I removed names, phone and ID numbers, addresses, bank details, marks and work secrets.</span></label>
+          <label class="tick"><input type="checkbox" data-k="ticks.1"><span>My tasks are made up or general.</span></label>
+          <label class="tick"><input type="checkbox" data-k="ticks.2"><span>I will not write my partner's answers for them.</span></label>
+        </div>
+      </section>
+
+      <!-- 3 · My task map -->
+      <section class="page" data-id="tasks" data-min="2" hidden>
+        <div class="saa-eyebrow">Prepare · 2 min</div>
+        <h2>Write your task map.</h2>
+        <p>Use your map from the lab, or write two made-up tasks. Keep your level and reason to yourself for now.</p>
+        <p class="legend">Level 1: AI may help. Level 2: AI helps, you check closely. Level 3: do not use AI.</p>
+        <div class="fld"><span class="lab">My arena</span><div data-tpl="arena" data-k="arena"></div></div>
+        <div data-tpl="mine" data-i="0"></div>
+        <div data-tpl="mine" data-i="1"></div>
+        <label class="fld"><span class="lab">Why this arena? What human judgement stays with me?</span>
+          <textarea class="pe-t" rows="2" maxlength="260" data-k="before" placeholder="Two short sentences"></textarea></label>
+      </section>
+
+      <!-- 4 · Observe -->
+      <section class="page" data-id="observe" data-min="2" hidden>
+        <div class="saa-eyebrow">Observe · 2 min</div>
+        <h2>Listen to your partner. Classify their tasks.</h2>
+        <p>Your partner reads their two tasks aloud. Do not ask for their level yet. Type each task in a few words. Then choose your own level.</p>
+        <p class="legend">Not sure? Ask: if AI is wrong, how bad is it? Can it be undone?</p>
+        <div data-tpl="partner" data-i="0"></div>
+        <div data-tpl="partner" data-i="1"></div>
+      </section>
+
+      <!-- 5 · Compare -->
+      <section class="page" data-id="compare" data-min="1" hidden>
+        <div class="saa-eyebrow">Compare · 1 min</div>
+        <h2>Now compare.</h2>
+        <p>Your partner says their level for each task, and their arena reason. Tap the level you heard.</p>
+        <div data-tpl="cmp" data-i="0"></div>
+        <div data-tpl="cmp" data-i="1"></div>
+      </section>
+
+      <!-- 6 · Give feedback -->
+      <section class="page" data-id="give" data-min="2" hidden>
+        <div class="saa-eyebrow"><span data-bind="round">Feedback</span> · 2 min</div>
+        <h2>Challenge one decision. Give clear feedback.</h2>
+        <p>Pick one of your partner's tasks. Use evidence: error cost, a source, or an authority.</p>
+        <div class="fld"><span class="lab">I challenge</span>
+          <div class="pg" data-k="fb.pick" role="group">
+            <button type="button" class="pgb" data-v="0"><span data-bind="partner.0.task" class="clip"></span></button>
+            <button type="button" class="pgb" data-v="1"><span data-bind="partner.1.task" class="clip"></span></button>
+          </div></div>
+        <div class="fld"><span class="lab">My evidence is</span>
+          <div class="pg" data-k="fb.ev" role="group">
+            <button type="button" class="pgb" data-v="cost">Error cost</button>
+            <button type="button" class="pgb" data-v="source">Source</button>
+            <button type="button" class="pgb" data-v="authority">Authority</button>
+          </div>
+          <span class="help">Error cost: what a mistake could cost. Source: a manual, notice or page. Authority: a person who decides.</span></div>
+        <div class="rubric" role="group">
+          <div class="cap">Peer rubric · what did you see or hear?</div>
+          <div data-tpl="rub" data-i="0"></div>
+          <div data-tpl="rub" data-i="1"></div>
+          <div data-tpl="rub" data-i="2"></div>
+          <div data-tpl="rub" data-i="3"></div>
+        </div>
+        <label class="fld"><span class="lab">One strength</span><input class="pe-t" type="text" maxlength="160" data-k="fb.strength" placeholder="I heard… / I saw…"></label>
+        <label class="fld"><span class="lab">One risk</span><input class="pe-t" type="text" maxlength="160" data-k="fb.risk" placeholder="I heard… / I saw…"></label>
+        <label class="fld"><span class="lab">One change to try</span><input class="pe-t" type="text" maxlength="160" data-k="fb.change" placeholder="You could… "></label>
+        <div class="frame"><div class="cap">If you disagree, say it kindly</div>
+          <p class="fr-t" data-fr="dis">I see this differently. I chose Level __ for this task because __. What do you think?</p>
+          <button type="button" class="util-btn" data-ins="dis" data-into="fb.risk">Add to my risk box</button></div>
+      </section>
+
+      <!-- 7 · Hear feedback -->
+      <section class="page" data-id="hear" data-min="2" hidden>
+        <div class="saa-eyebrow"><span data-bind="round">Feedback</span> · 2 min</div>
+        <h2>Write what you heard.</h2>
+        <p>Your partner gives you one strength, one risk and one change. Write each in your own words. Do not argue yet.</p>
+        <label class="fld"><span class="lab">Strength I heard</span><input class="pe-t" type="text" maxlength="160" data-k="hear.strength"></label>
+        <label class="fld"><span class="lab">Risk I heard</span><input class="pe-t" type="text" maxlength="160" data-k="hear.risk"></label>
+        <label class="fld"><span class="lab">Change I heard</span><input class="pe-t" type="text" maxlength="160" data-k="hear.change"></label>
+      </section>
+
+      <!-- 8 · Respond -->
+      <section class="page" data-id="respond" data-min="1" hidden>
+        <div class="saa-eyebrow">Revise · 1 min</div>
+        <h2>Accept, reject or modify.</h2>
+        <p>Decide what to do with the feedback. Write your reason.</p>
+        <div class="fld"><div class="pg" data-k="resp.act" role="group">
+          <button type="button" class="pgb" data-v="accept">Accept</button>
+          <button type="button" class="pgb" data-v="reject">Reject</button>
+          <button type="button" class="pgb" data-v="modify">Modify</button></div></div>
+        <label class="fld"><span class="lab">My reason</span><textarea class="pe-t" rows="2" maxlength="220" data-k="resp.why"></textarea></label>
+        <div class="frame"><div class="cap">A kind way to answer</div>
+          <p class="fr-t" data-fr="ans">Thank you. I accept / I will change / I keep my choice, because __.</p>
+          <button type="button" class="util-btn" data-ins="ans" data-into="resp.why">Add to my reason box</button></div>
+      </section>
+
+      <!-- 9 · Revise -->
+      <section class="page" data-id="revise" data-min="2" hidden>
+        <div class="saa-eyebrow">Revise · 2 min</div>
+        <h2>Revise your arena reason.</h2>
+        <p>Use the feedback. Write a better reason in your own words. Keep both versions.</p>
+        <div class="ba"><div class="cap">Before</div><p data-bind="before" class="ba-t"></p></div>
+        <label class="fld"><span class="lab">After</span><textarea class="pe-t" rows="3" maxlength="300" data-k="after"></textarea></label>
+        <label class="fld"><span class="lab">What did you change, and why?</span><input class="pe-t" type="text" maxlength="160" data-k="changed"></label>
+      </section>
+
+      <!-- 10 · Close-out -->
+      <section class="page" data-id="close" data-min="2" hidden>
+        <div class="saa-eyebrow">Close · 2 min</div>
+        <h2>Keep your evidence.</h2>
+        <p>Download your record. It has your tasks, the feedback you gave and got, and your before and after. It has no names.</p>
+        <div class="row-btns">
+          <button type="button" class="saa-btn-secondary" id="dl">Download my record</button>
+          <button type="button" class="saa-btn-secondary" id="cp">Copy as text</button>
+          <span id="cp-msg" class="help" role="status"></span>
+        </div>
+        <label class="tick"><input type="checkbox" data-k="checked"><span>I read my record. It has no private details.</span></label>
+        <div class="frame fac"><div class="cap">For the facilitator</div>
+          <label class="tick"><input type="checkbox" data-k="fac.0"><span>Both partners spoke, reviewed and revised.</span></label>
+          <label class="tick"><input type="checkbox" data-k="fac.1"><span>Both gave one strength, one risk and one change.</span></label>
+          <label class="tick"><input type="checkbox" data-k="fac.2"><span>No private details were seen or shared.</span></label>
+          <label class="tick"><input type="checkbox" data-k="fac.3"><span>Each learner kept a before-and-after record.</span></label>
+          <label class="fld"><span class="lab">Note (optional)</span><input class="pe-t" type="text" maxlength="160" data-k="facNote"></label>
+        </div>
+      </section>
+
+      <!-- 11 · Done -->
+      <section class="page" data-id="done" data-min="" hidden>
+        <div class="saa-eyebrow">Done</div>
+        <h2>You reviewed a partner and improved your own choice.</h2>
+        <div class="ba"><div class="cap">Before</div><p data-bind="before" class="ba-t"></p></div>
+        <div class="ba"><div class="cap">After</div><p data-bind="after" class="ba-t"></p></div>
+        <p class="help">Next time you pick an arena, check the cost of a mistake first.</p>
+        <div class="row-btns"><button type="button" class="saa-btn-secondary" id="dl2">Download again</button></div>
+      </section>
+
+    </div>
+
+    <footer class="foot">
+      <div id="gate" class="gate" role="status" aria-live="polite"></div>
+      <div class="foot-row">
+        <button type="button" id="back" class="saa-btn-secondary">Back</button>
+        <div class="foot-mid"><div id="dots" class="saa-dots" aria-hidden="true"></div><span id="count" class="count"></span></div>
+        <button type="button" id="next" class="saa-btn-primary">Next</button>
+      </div>
+    </footer>
+  </main>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
